@@ -1,0 +1,58 @@
+.search-container {
+    max-width: 700px;
+    margin: 50px auto 0;
+}
+
+#results-container {
+    max-width: 1035px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.event-card {
+    margin-bottom: 15px;
+}
+
+.event-image {
+    width: 100%;
+    height: 185px;
+}
+
+.event-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.event-venue {
+    font-size: 1.3rem;
+    color: #555;
+}
+
+.event-date {
+    font-size: 1.35rem;
+}
+
+@media (max-width: 767px) { /* Mobile limits for images and the result containers */
+    .event-image {
+        height: 220px;
+    }
+
+    #results-container {
+        margin: 15px;
+        padding: 15px;
+    }
+}
+
+#id_notes {
+    width: 100%;
+    max-width: 700px;
+    height: 120px;
+    padding: 10px;
+}
+
+label[for="id_notes"] {
+    display: block;
+    margin-bottom: 8px;
+}

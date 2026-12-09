@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Remove Event{% endblock %}
+
+{% block body %}
+    <div class="bg-dark text-center text-white p-4">
+        <h1>Ticketmaster</h1>
+        <h2 style="font-weight: bold">Remove Event</h2>
+    </div>
+
+    <div class="container mt-5 text-center">
+        <h3>Are you sure you want to remove this event?</h3>
+        <h4 class="text-secondary mt-3">{{ event.event_name }}</h4>
+        <img src="{{ event.event_image }}" class="img-fluid rounded my-3" style="max-width: 400px" alt="{{ event.event_name }}">
+        <form action="" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Remove Event</button>
+            <a href="{% url 'display_events' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

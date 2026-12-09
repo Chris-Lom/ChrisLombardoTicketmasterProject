@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Edit Event Notes{% endblock %}
+
+{% block body %}
+    <div class="bg-dark text-center text-white p-4">
+        <h1>Ticketmaster</h1>
+        <h2 style="font-weight: bold">Edit Event Notes</h2>
+    </div>
+
+    <div class="container mt-5 text-center">
+        <h3>{{ event.event_name }}</h3>
+        <p class="text-secondary">Add or change notes for this event.</p>
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a href="{% url 'display_events' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

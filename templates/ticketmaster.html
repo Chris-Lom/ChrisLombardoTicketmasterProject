@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ticketmaster Search{% endblock %}
+
+{% block body %}
+    <!-- Heading/search boxes -->
+    <div class="bg-dark text-center p-4">
+        <h1 style="color: white">Ticketmaster</h1>
+        <h2 style="font-weight: bold; color: white">Quickly find tickets around you</h2>
+        <div class="search-container">
+            <div class="input-group"> <!-- Bootstrap class that combines fields into a group -->
+                <input id="genre" type="text" class="form-control" list="genre-options"
+                       placeholder="Enter a genre or category">
+
+                <datalist id="genre-options">
+                    <option value="Music">
+                    <option value="Sports">
+                    <option value="Theater">
+                    <option value="Family">
+                    <option value="Arts & Theater">
+                    <option value="Concerts">
+                    <option value="Comedy">
+                    <option value="Dance">
+                </datalist>
+
+                <input id="city" type="text" class="form-control" placeholder="Enter a city (e.g. Hartford)">
+                <button id="search-button" type="button" class="btn btn-primary">SEARCH</button>
+            </div>
+            <br><a href="{% url 'display_events' %}" class="btn btn-outline-light">Saved Events</a> <!-- Button that leads to saved tickets page -->
+        </div>
+    </div>
+
+    <!-- Hidden form that JavaScript fills out without having the user do so -->
+    <form action="{% url 'add_event' %}" id="save-event-form" method="post" class="d-none">
+        {% csrf_token %}
+    </form>
+    
+    <!-- Search results -->
+    <div id="results-container" class="shadow-sm"></div>
+    {% endblock %}
+
+
+{% block scripts %}
+<!-- JavaScript import -->
+<script src="{% static 'js/ticketmaster.js' %}"></script>
+{% endblock %}
+
+</body>
+</html>
