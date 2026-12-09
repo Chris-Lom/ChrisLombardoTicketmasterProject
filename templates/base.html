@@ -1,9 +1,10 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light"> <!-- Dark mode comes into play with this -->
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Ticketmaster{% endblock %}</title>
     <!-- Bootstrap import -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -11,6 +12,14 @@
     <link rel="stylesheet" href="{% static 'css/ticketmaster_styles.css' %}">
 </head>
 <body>
+
+<!-- Dark mode switch -->
+<div class="d-flex justify-content-end bg-dark text-white p-3">
+    <div class="form-check form-switch">
+        <input type="checkbox" class="form-check-input" id="dark-mode-switch">
+        <label for="dark-mode-switch" class="form-check-label">Dark Mode</label>
+    </div>
+</div>
 
 {% block body %}
 
@@ -20,6 +29,8 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <!-- jQuery import -->
 <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+<!--Dark mode import -->
+<script src="{% static 'js/darkmode.js' %}"></script>
 
 {% block scripts %}
 

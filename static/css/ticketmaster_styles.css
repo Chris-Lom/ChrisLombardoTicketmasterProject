@@ -56,3 +56,23 @@ label[for="id_notes"] {
     display: block;
     margin-bottom: 8px;
 }
+
+/* Dark mode */
+[data-bs-theme="dark"] #results-container {
+    background-color: #22272b;
+    box-shadow: 0 0 10px black;
+}
+
+[data-bs-theme="dark"] .event-venue {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] #id_notes {
+    background-color: #2b3035;
+    color: #dee2e6;
+    border-color: #495057;
+}
+
+[data-bs-theme="dark"] .text-primary {
+    color: #6ea8fe !important;
+}
