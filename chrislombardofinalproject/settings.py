@@ -117,8 +117,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-# STATICFILES_DIRS = ['static'] # Have to add this in manually after creating 'static' directory
-STATIC_ROOT = BASE_DIR / 'static' #have to add this in for cloud implementation
+STATICFILES_DIRS = ['static'] # Have to add this in manually after creating 'static' directory
+# STATIC_ROOT = BASE_DIR / 'static' #have to add this in for cloud implementation
 
 
 # Email
